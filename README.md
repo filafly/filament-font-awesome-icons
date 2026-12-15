@@ -25,7 +25,7 @@ Not sure which Laravel and PHP versions your Filament version needs? See the [Fi
 After the package is installed, you must register the plugin in your Filament Panel provider:
 
 ```php
-use Filafly\Icons\FontAwesomeIcons;
+use Filafly\Icons\FontAwesome\FontAwesomeIcons;
 
 public function panel(Panel $panel): Panel
 {
@@ -38,79 +38,50 @@ public function panel(Panel $panel): Panel
 
 ## Icon Styles
 
-Font Awesome icons come in multiple styles that you can switch between. Available styles include:
-
-- Classic Solid (default)
-- Classic Regular
-- Classic Light
-- Classic Thin
-- Duotone Solid
-- Sharp Solid
-- Sharp Regular
-- Sharp Light
-- Sharp Thin
-- Sharp Duotone Solid
-- Brands
-
-You can change the style using the following methods:
+The pack uses the free Font Awesome icons that [blade-fontawesome](https://github.com/owenvoke/blade-fontawesome) ships: Solid (the default), Regular and Brands.
 
 ```php
-FontAwesomeIcons::make()->classicSolid(); // (default)
-FontAwesomeIcons::make()->classicRegular();
-FontAwesomeIcons::make()->classicLight();
-FontAwesomeIcons::make()->classicThin();
-FontAwesomeIcons::make()->duotoneSolid();
-FontAwesomeIcons::make()->sharpSolid();
-FontAwesomeIcons::make()->sharpRegular();
-FontAwesomeIcons::make()->sharpLight();
-FontAwesomeIcons::make()->sharpThin();
-FontAwesomeIcons::make()->sharpDuotoneSolid();
-FontAwesomeIcons::make()->brands();
+FontAwesomeIcons::make();           // Solid (default)
+FontAwesomeIcons::make()->regular(); // Regular where an icon has a regular version, Solid otherwise
 ```
+
+`classicSolid()`, `classicRegular()` and `free()` from 1.x still work. Light, Thin, Duotone and Sharp are Font Awesome Pro styles and aren't available.
 
 ## Override Specific Icons
-If you need to override certain icons to use a different style, you can use either icon aliases or direct icon names.
 
-### Using Icon Aliases
-Use the `overrideStyleForAlias` method with a [Filament Icon Alias](https://filamentphp.com/docs/3.x/support/icons#available-icon-aliases). This method works with either a single icon key (string) or multiple icon keys (array).
+Icons are `Filafly\Icons\FontAwesome\Enums\FontAwesome` cases. Solid and Regular icons end in their style (`FontAwesome::TrashCanSolid`, `FontAwesome::TrashCanRegular`); brand icons end in `Brand` (`FontAwesome::GithubBrand`).
 
-```php
-// Override a single icon key
-FontAwesomeIcons::make()->overrideStyleForAlias('tables::actions.filter', 'classicThin');
+### Change the style of some icons
 
-// Override multiple icon keys at once
-FontAwesomeIcons::make()->overrideStyleForAlias([
-    'tables::actions.filter',
-    'actions::delete-action',
-], 'classicThin');
-```
-
-### Using Icon Names
-Use the `overrideStyleForIcon` method with the actual FontAwesome icon name. Like the alias method, this works with either a single icon name or multiple names.
+Use `overrideStyleForAlias` with a [Filament icon alias](https://filamentphp.com/docs/4.x/styling/icons#replacing-the-default-icons), or `overrideStyleForIcon` with an icon. Both take one value or an array.
 
 ```php
-// Override a single icon
-FontAwesomeIcons::make()->overrideStyleForIcon('font-awesome-user', 'classicThin');
+use Filafly\Icons\FontAwesome\Enums\FontAwesome;
 
-// Override multiple icons at once
-FontAwesomeIcons::make()->overrideStyleForIcon([
-    'font-awesome-user',
-    'font-awesome-caret-up',
-], 'classicThin');
+FontAwesomeIcons::make()
+    ->overrideStyleForAlias(['tables::actions.filter', 'actions::delete-action'], 'regular')
+    ->overrideStyleForIcon(FontAwesome::UserSolid, 'regular');
 ```
 
-## Free vs Paid
-If you are using the free version of Font Awesome, you'll be limited in your style choices since the free version only includes a limited number of icons. To handle this gracefully, you can add the `free()` method to the plugin which will automatically fallback to Classic Solid for any icons that don't exist in Classic Regular style:
+### Replace icons
 
 ```php
-...
-->plugin(
-    FontAwesomeIcons::make()->classicRegular()->free()
-)
-...
+FontAwesomeIcons::make()
+    ->overrideAlias('actions::delete-action', FontAwesome::EraserSolid)
+    ->overrideIcons([
+        FontAwesome::MagnifyingGlassSolid->value => FontAwesome::BinocularsSolid,
+    ]);
 ```
 
-If you are using a paid version of Font Awesome, be sure to follow the additional steps listed in the [blade-fontawesome](https://github.com/owenvoke/blade-fontawesome) repo.
+### Use the icons yourself
+
+The enum works anywhere Filament takes an icon:
+
+```php
+NavigationItem::make('Invoices')->icon(FontAwesome::FileInvoiceSolid);
+```
+
+In Blade, the icons are in the `fa` set: `<x-filament::icon icon="fa-solid.trash-can" />`.
 
 ## From FilaFly
 
