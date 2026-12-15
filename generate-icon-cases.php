@@ -4,7 +4,7 @@
  * Writes src/Enums/FontAwesome.php from the free Font Awesome SVGs that
  * owenvoke/blade-fontawesome ships (solid, regular and brands).
  *
- * Run: php generate-icon-cases.php [path to blade-fontawesome's resources/svg]
+ * Run: php generate-icon-cases.php <path to blade-fontawesome 2.9's resources/svg>
  * Point it at the lowest blade-fontawesome version composer.json allows (2.9), so every
  * case exists in every supported version; 3.x is a superset.
  *
@@ -14,7 +14,13 @@
  * that FontAwesomeIconsServiceProvider registers. Cases are never removed: one that
  * disappears from blade-fontawesome is kept and marked @deprecated.
  */
-$svgPath = $argv[1] ?? __DIR__.'/vendor/owenvoke/blade-fontawesome/resources/svg';
+if (! isset($argv[1])) {
+    fwrite(STDERR, "Usage: php generate-icon-cases.php <blade-fontawesome 2.9 resources/svg>\n");
+    fwrite(STDERR, "Install owenvoke/blade-fontawesome:2.9.1 somewhere else and point at it, so the enum only holds icons every supported version has.\n");
+    exit(1);
+}
+
+$svgPath = rtrim($argv[1], '/');
 $enumPath = __DIR__.'/src/Enums/FontAwesome.php';
 
 $folders = ['solid' => 'Solid', 'regular' => 'Regular', 'brands' => 'Brand'];

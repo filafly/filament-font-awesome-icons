@@ -22,8 +22,8 @@
   ],
   "require": {
     "php": "^8.2",
-    "filafly/filament-icons": "^2.0",
-    "owenvoke/blade-fontawesome": "^2.9 || ^3.0",
+    "filafly/filament-icons": "^2.2.2",
+    "owenvoke/blade-fontawesome": "^2.9 || ^3.2.2",
     "filament/filament": "^4.0 || ^5.0"
   },
   "autoload": {
