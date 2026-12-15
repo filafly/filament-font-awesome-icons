@@ -45,6 +45,8 @@ FontAwesomeIcons::make();           // Solid (default)
 FontAwesomeIcons::make()->regular(); // Regular where an icon has a regular version, Solid otherwise
 ```
 
+The styles cover the icons in blade-fontawesome 2.9 (Font Awesome 6 Free), which work with every supported version. Newer regular icons that only blade-fontawesome 3.x has aren't in the enum yet, so those spots stay solid.
+
 `classicSolid()`, `classicRegular()` and `free()` from 1.x still work. Light, Thin, Duotone and Sharp are Font Awesome Pro styles and aren't available.
 
 ## Override Specific Icons
@@ -82,6 +84,8 @@ NavigationItem::make('Invoices')->icon(FontAwesome::FileInvoiceSolid);
 ```
 
 In Blade, the icons are in the `filaflyfa` set: `<x-filament::icon icon="filaflyfa-solid.trash-can" />`.
+
+The set is registered by `Filafly\Icons\FontAwesome\FontAwesomeIconsServiceProvider`, which Laravel discovers automatically. If your app turns off package discovery, add that provider yourself.
 
 ## From FilaFly
 

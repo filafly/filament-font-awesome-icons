@@ -6,7 +6,9 @@ use BladeUI\Icons\Factory;
 use Filafly\Icons\FontAwesome\Enums\FontAwesome;
 use Filafly\Icons\FontAwesome\Enums\FontAwesomeStyle;
 use Filafly\Icons\FontAwesome\FontAwesomeIcons;
+use Filament\Actions\Action;
 use Filament\Facades\Filament;
+use Filament\Notifications\Notification;
 use Filament\Panel;
 use Filament\Support\Enums\IconSize;
 use Filament\Support\Facades\FilamentIcon;
@@ -202,6 +204,22 @@ class FontAwesomeIconsTest extends TestCase
 
         $this->assertSame('filaflyfa-solid.font', FilamentIcon::resolve(TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_TEXT));
         $this->assertSame('filaflyfa-solid.clock', FilamentIcon::resolve(TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_DATE));
+    }
+
+    public function test_notification_icons_survive_the_database_round_trip(): void
+    {
+        // Filament 4.0 to 4.3 put an action's enum icon into the JSON as is.
+        $data = json_decode(json_encode(
+            Notification::make()
+                ->title('Saved')
+                ->icon(FontAwesome::CircleCheckSolid)
+                ->actions([Action::make('view')->icon(FontAwesome::EyeSolid)])
+                ->toArray()
+        ), true);
+
+        $this->assertSame('filaflyfa-solid.circle-check', $data['icon']);
+        $this->assertSame('filaflyfa-solid.eye', $data['actions'][0]['icon']);
+        $this->assertStringContainsString('<svg', svg($data['actions'][0]['icon'])->toHtml());
     }
 
     public function test_unknown_styles_are_rejected(): void
