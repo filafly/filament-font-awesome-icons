@@ -11,7 +11,7 @@ class FontAwesomeIconsServiceProvider extends ServiceProvider
 {
     /**
      * One Blade Icons set over blade-fontawesome's solid, regular and brands folders,
-     * so an enum value such as "solid.trash-can" resolves as fa-solid.trash-can.
+     * so an enum value such as "solid.trash-can" resolves as filaflyfa-solid.trash-can.
      */
     public function register(): void
     {
@@ -20,7 +20,7 @@ class FontAwesomeIconsServiceProvider extends ServiceProvider
 
             $factory->add('filafly-font-awesome', [
                 'path' => $package.'/resources/svg',
-                'prefix' => 'fa',
+                'prefix' => 'filaflyfa',
             ]);
         });
     }

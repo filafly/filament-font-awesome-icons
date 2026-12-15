@@ -2536,6 +2536,6 @@ enum FontAwesome: string implements ScalableIcon
 
     public function getIconForSize(IconSize $size): string
     {
-        return "fa-{$this->value}";
+        return "filaflyfa-{$this->value}";
     }
 }

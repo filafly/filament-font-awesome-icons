@@ -10,7 +10,7 @@
  *
  * Case names: Solid and Regular icons end in their style (TrashSolid, TrashRegular),
  * so the style methods can switch between them; brand icons end in Brand (GithubBrand).
- * Values are "{style folder}.{icon name}", resolved through the "fa" Blade Icons set
+ * Values are "{style folder}.{icon name}", resolved through the "filaflyfa" Blade Icons set
  * that FontAwesomeIconsServiceProvider registers. Cases are never removed: one that
  * disappears from blade-fontawesome is kept and marked @deprecated.
  */
@@ -86,7 +86,7 @@ enum FontAwesome: string implements ScalableIcon
 
     public function getIconForSize(IconSize \$size): string
     {
-        return "fa-{\$this->value}";
+        return "filaflyfa-{\$this->value}";
     }
 }
 

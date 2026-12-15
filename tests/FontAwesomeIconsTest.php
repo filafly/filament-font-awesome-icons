@@ -126,23 +126,23 @@ class FontAwesomeIconsTest extends TestCase
 
     public function test_enum_cases_resolve_to_the_fa_blade_set(): void
     {
-        $this->assertSame('fa-solid.trash-can', FontAwesome::TrashCanSolid->getIconForSize(IconSize::Small));
-        $this->assertSame('fa-regular.trash-can', FontAwesome::TrashCanRegular->getIconForSize(IconSize::Large));
-        $this->assertSame('fa-brands.github', FontAwesome::GithubBrand->getIconForSize(IconSize::Medium));
-        $this->assertStringContainsString('<svg', svg('fa-solid.trash-can')->toHtml());
+        $this->assertSame('filaflyfa-solid.trash-can', FontAwesome::TrashCanSolid->getIconForSize(IconSize::Small));
+        $this->assertSame('filaflyfa-regular.trash-can', FontAwesome::TrashCanRegular->getIconForSize(IconSize::Large));
+        $this->assertSame('filaflyfa-brands.github', FontAwesome::GithubBrand->getIconForSize(IconSize::Medium));
+        $this->assertStringContainsString('<svg', svg('filaflyfa-solid.trash-can')->toHtml());
     }
 
     public function test_registering_replaces_filaments_icons_with_solid_icons(): void
     {
         FontAwesomeIcons::make()->registerIcons();
 
-        $this->assertSame('fa-solid.magnifying-glass', FilamentIcon::resolve('panels::global-search.field'));
-        $this->assertSame('fa-solid.trash-can', FilamentIcon::resolve('actions::delete-action'));
-        $this->assertSame('fa-solid.font', FilamentIcon::resolve(TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_TEXT));
+        $this->assertSame('filaflyfa-solid.magnifying-glass', FilamentIcon::resolve('panels::global-search.field'));
+        $this->assertSame('filaflyfa-solid.trash-can', FilamentIcon::resolve('actions::delete-action'));
+        $this->assertSame('filaflyfa-solid.font', FilamentIcon::resolve(TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_TEXT));
 
         foreach (array_diff(self::filamentAliases(), self::UNMAPPED) as $constant => $alias) {
             $this->assertNotNull(FilamentIcon::resolve($alias), "{$constant} resolves to nothing");
-            $this->assertStringStartsWith('fa-', FilamentIcon::resolve($alias), "{$constant} is not a Font Awesome icon");
+            $this->assertStringStartsWith('filaflyfa-', FilamentIcon::resolve($alias), "{$constant} is not a Font Awesome icon");
         }
     }
 
@@ -150,14 +150,14 @@ class FontAwesomeIconsTest extends TestCase
     {
         FontAwesomeIcons::make()->regular()->registerIcons();
 
-        $this->assertSame('fa-regular.trash-can', FilamentIcon::resolve('actions::delete-action'));
-        $this->assertSame('fa-solid.magnifying-glass', FilamentIcon::resolve('tables::search-field'));
-        $this->assertSame('fa-brands.github', FilamentIcon::resolve('panels::widgets.filament-info.open-github-button'));
+        $this->assertSame('filaflyfa-regular.trash-can', FilamentIcon::resolve('actions::delete-action'));
+        $this->assertSame('filaflyfa-solid.magnifying-glass', FilamentIcon::resolve('tables::search-field'));
+        $this->assertSame('filaflyfa-brands.github', FilamentIcon::resolve('panels::widgets.filament-info.open-github-button'));
 
         foreach ($this->iconMap() as $alias => $icon) {
             $expected = FontAwesome::tryFrom(preg_replace('/^solid\./', 'regular.', $icon->value)) ?? $icon;
 
-            $this->assertSame("fa-{$expected->value}", FilamentIcon::resolve($alias), "{$alias} did not switch to regular");
+            $this->assertSame("filaflyfa-{$expected->value}", FilamentIcon::resolve($alias), "{$alias} did not switch to regular");
         }
     }
 
@@ -165,8 +165,8 @@ class FontAwesomeIconsTest extends TestCase
     {
         FontAwesomeIcons::make()->classicRegular()->free()->overrideStyleForAlias('actions::edit-action', 'classicSolid')->registerIcons();
 
-        $this->assertSame('fa-regular.trash-can', FilamentIcon::resolve('actions::delete-action'));
-        $this->assertSame('fa-solid.pen-to-square', FilamentIcon::resolve('actions::edit-action'));
+        $this->assertSame('filaflyfa-regular.trash-can', FilamentIcon::resolve('actions::delete-action'));
+        $this->assertSame('filaflyfa-solid.pen-to-square', FilamentIcon::resolve('actions::edit-action'));
     }
 
     public function test_style_can_be_overridden_per_alias_and_per_icon_without_a_global_style(): void
@@ -176,10 +176,10 @@ class FontAwesomeIconsTest extends TestCase
             ->overrideStyleForIcon(FontAwesome::EyeSolid, 'regular')
             ->registerIcons();
 
-        $this->assertSame('fa-regular.trash-can', FilamentIcon::resolve('actions::delete-action'));
-        $this->assertSame('fa-solid.trash-can', FilamentIcon::resolve('actions::force-delete-action'));
-        $this->assertSame('fa-regular.eye', FilamentIcon::resolve('actions::view-action'));
-        $this->assertSame('fa-solid.house', FilamentIcon::resolve('panels::pages.dashboard.navigation-item'));
+        $this->assertSame('filaflyfa-regular.trash-can', FilamentIcon::resolve('actions::delete-action'));
+        $this->assertSame('filaflyfa-solid.trash-can', FilamentIcon::resolve('actions::force-delete-action'));
+        $this->assertSame('filaflyfa-regular.eye', FilamentIcon::resolve('actions::view-action'));
+        $this->assertSame('filaflyfa-solid.house', FilamentIcon::resolve('panels::pages.dashboard.navigation-item'));
     }
 
     public function test_aliases_and_icons_can_be_overridden(): void
@@ -189,9 +189,19 @@ class FontAwesomeIconsTest extends TestCase
             ->overrideIcons([FontAwesome::MagnifyingGlassSolid->value => FontAwesome::BinocularsSolid])
             ->registerIcons();
 
-        $this->assertSame('fa-solid.eraser', FilamentIcon::resolve('actions::delete-action'));
-        $this->assertSame('fa-solid.trash-can', FilamentIcon::resolve('actions::force-delete-action'));
-        $this->assertSame('fa-solid.binoculars', FilamentIcon::resolve('tables::search-field'));
+        $this->assertSame('filaflyfa-solid.eraser', FilamentIcon::resolve('actions::delete-action'));
+        $this->assertSame('filaflyfa-solid.trash-can', FilamentIcon::resolve('actions::force-delete-action'));
+        $this->assertSame('filaflyfa-solid.binoculars', FilamentIcon::resolve('tables::search-field'));
+    }
+
+    public function test_query_builder_constraint_icons_resolve_and_can_be_overridden(): void
+    {
+        FontAwesomeIcons::make()
+            ->overrideAlias(TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_DATE, FontAwesome::ClockSolid)
+            ->registerIcons();
+
+        $this->assertSame('filaflyfa-solid.font', FilamentIcon::resolve(TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_TEXT));
+        $this->assertSame('filaflyfa-solid.clock', FilamentIcon::resolve(TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_DATE));
     }
 
     public function test_unknown_styles_are_rejected(): void
@@ -210,6 +220,6 @@ class FontAwesomeIconsTest extends TestCase
 
         $panel->boot();
 
-        $this->assertSame('fa-regular.trash-can', FilamentIcon::resolve('actions::delete-action'));
+        $this->assertSame('filaflyfa-regular.trash-can', FilamentIcon::resolve('actions::delete-action'));
     }
 }

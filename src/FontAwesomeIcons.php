@@ -5,6 +5,7 @@ namespace Filafly\Icons\FontAwesome;
 use Filafly\Icons\FontAwesome\Enums\FontAwesome;
 use Filafly\Icons\FontAwesome\Enums\FontAwesomeStyle;
 use Filafly\Icons\IconSet;
+use Filament\Tables\View\TablesIconAlias;
 
 class FontAwesomeIcons extends IconSet
 {
@@ -12,7 +13,7 @@ class FontAwesomeIcons extends IconSet
 
     protected mixed $iconEnum = FontAwesome::class;
 
-    protected string $iconPrefix = 'fa';
+    protected string $iconPrefix = 'filaflyfa';
 
     protected mixed $styleEnum = FontAwesomeStyle::class;
 
@@ -20,7 +21,8 @@ class FontAwesomeIcons extends IconSet
     protected mixed $currentStyle = FontAwesomeStyle::Solid;
 
     /**
-     * Every Filament icon alias, mapped to a Font Awesome Free icon. Icons with solid and
+     * Every Filament icon alias, mapped to a Font Awesome Free icon. The query builder
+     * constraints use TablesIconAlias constants, whose value changed in Filament 4.2. Icons with solid and
      * regular versions use the solid one; regular() switches those that have a regular version.
      */
     protected array $iconMap = [
@@ -102,12 +104,12 @@ class FontAwesomeIcons extends IconSet
         'tables::columns.icon-column.false' => FontAwesome::CircleXmarkSolid,
         'tables::columns.icon-column.true' => FontAwesome::CircleCheckSolid,
         'tables::empty-state' => FontAwesome::XmarkSolid,
-        'tables::filters.query-builder.constraints.boolean' => FontAwesome::CircleCheckSolid,
-        'tables::filters.query-builder.constraints.date' => FontAwesome::CalendarSolid,
-        'tables::filters.query-builder.constraints.number' => FontAwesome::HashtagSolid,
-        'tables::filters.query-builder.constraints.relationship' => FontAwesome::ArrowsLeftRightSolid,
-        'tables::filters.query-builder.constraints.select' => FontAwesome::SortSolid,
-        'tables::filters.query-builder.constraints.text' => FontAwesome::FontSolid,
+        TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_BOOLEAN => FontAwesome::CircleCheckSolid,
+        TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_DATE => FontAwesome::CalendarSolid,
+        TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_NUMBER => FontAwesome::HashtagSolid,
+        TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_RELATIONSHIP => FontAwesome::ArrowsLeftRightSolid,
+        TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_SELECT => FontAwesome::SortSolid,
+        TablesIconAlias::FILTERS_QUERY_BUILDER_CONSTRAINTS_TEXT => FontAwesome::FontSolid,
         'tables::filters.remove-all-button' => FontAwesome::XmarkSolid,
         'tables::grouping.collapse-button' => FontAwesome::AngleUpSolid,
         'tables::header-cell.sort-asc-button' => FontAwesome::AngleUpSolid,

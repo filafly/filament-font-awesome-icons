@@ -53,14 +53,14 @@ Icons are `Filafly\Icons\FontAwesome\Enums\FontAwesome` cases. Solid and Regular
 
 ### Change the style of some icons
 
-Use `overrideStyleForAlias` with a [Filament icon alias](https://filamentphp.com/docs/4.x/styling/icons#replacing-the-default-icons), or `overrideStyleForIcon` with an icon. Both take one value or an array.
+Icons without a regular version stay solid. Use `overrideStyleForAlias` with a [Filament icon alias](https://filamentphp.com/docs/4.x/styling/icons#replacing-the-default-icons), or `overrideStyleForIcon` with an icon. Both take one value or an array.
 
 ```php
 use Filafly\Icons\FontAwesome\Enums\FontAwesome;
 
 FontAwesomeIcons::make()
-    ->overrideStyleForAlias(['tables::actions.filter', 'actions::delete-action'], 'regular')
-    ->overrideStyleForIcon(FontAwesome::UserSolid, 'regular');
+    ->overrideStyleForAlias(['actions::delete-action', 'actions::edit-action'], 'regular')
+    ->overrideStyleForIcon(FontAwesome::EyeSolid, 'regular');
 ```
 
 ### Replace icons
@@ -81,7 +81,7 @@ The enum works anywhere Filament takes an icon:
 NavigationItem::make('Invoices')->icon(FontAwesome::FileInvoiceSolid);
 ```
 
-In Blade, the icons are in the `fa` set: `<x-filament::icon icon="fa-solid.trash-can" />`.
+In Blade, the icons are in the `filaflyfa` set: `<x-filament::icon icon="filaflyfa-solid.trash-can" />`.
 
 ## From FilaFly
 
