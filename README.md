@@ -8,7 +8,7 @@ A Font Awesome icon set implementation for [Filament Icons](https://github.com/f
 
 This package extends the base Filament Icons package to replace Filament's default Heroicons with Font Awesome icons.
 
-**Works on Filament 4 and 5, and Laravel 13 (v1.2.0).** If an earlier version broke your panel on Filament 4 or 5, run `composer update filafly/filament-font-awesome-icons`.
+**Works on Filament 4 and 5, and Laravel 13 (v1.2.0).** If an earlier version broke your panel on Filament 4 or 5, run `composer update filafly/filament-font-awesome-icons -W` so its dependencies update too.
 
 More about this package on FilaFly: [Font Awesome icons for Filament on FilaFly](https://filafly.com/plugins/font-awesome-icons).
 
